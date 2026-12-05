@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #09090b;
+    color: #f4f4f5;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #09090b;
+  }
+}
+
+/* Faint emerald grid strongest at screen edges via radial mask */
+.bg-edge-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.2) 25%, #000 85%);
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.2) 25%, #000 85%);
+}
+
+.touch-caption {
+  display: none;
+}
+
+@media (hover: none) {
+  .touch-caption {
+    display: block;
+  }
+}
+
+/* Liquid Glass Surface */
+@layer components {
+  .glass {
+    position: relative;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(16, 185, 129, 0.03) 50%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid #27272a;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+}
+
+@supports (backdrop-filter: url(#liquid)) {
+  .glass-liquid {
+    backdrop-filter: url(#liquid) blur(20px) saturate(160%);
+  }
+}
+
+/* Shape clip-paths & masks */
+.clip-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+}
+
+.clip-notch {
+  clip-path: polygon(
+    18px 0,
+    118px 0,
+    130px 10px,
+    100% 10px,
+    100% 100%,
+    0 100%,
+    0 18px
+  );
+}
+
+.clip-hex {
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+}
+
+.mask-ticket {
+  -webkit-mask-image:
+    radial-gradient(circle 10px at 0 50%, transparent 9px, #000 10px),
+    radial-gradient(circle 10px at 100% 50%, transparent 9px, #000 10px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 10px at 0 50%, transparent 9px, #000 10px),
+    radial-gradient(circle 10px at 100% 50%, transparent 9px, #000 10px);
+  mask-composite: intersect;
+}
+
+.shape-glow-wrap {
+  transition: filter 0.22s ease, transform 0.22s ease;
+}
+
+.shape-glow-wrap:hover,
+.shape-glow-wrap:focus-within {
+  filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.35));
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(90deg, #10b981, #a7f3d0, #10b981);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 5s ease infinite;
+}
+
+.btn-emerald-glow {
+  box-shadow: 0 0 20px -4px rgba(16, 185, 129, 0.45);
+}
+
+.btn-emerald-glow:hover {
+  box-shadow: 0 0 28px -2px rgba(16, 185, 129, 0.65);
+}
+
+/* Custom Cursor rules (desktop fine pointer only) */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role='button'],
+  body.has-custom-cursor [role='tab'] {
+    cursor: none;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select,
+  body.has-custom-cursor [contenteditable='true'] {
+    cursor: text !important;
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeReverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeReverse 35s linear infinite;
+}
+
+.marquee:hover .animate-marquee,
+.marquee:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-blink {
+  animation: blink 1.1s step-end infinite;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.4s ease-out both;
+}
+
+body.tab-hidden .animate-marquee,
+body.tab-hidden .animate-marquee-reverse,
+body.tab-hidden .text-gradient-emerald {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .text-gradient-emerald {
+    animation: none !important;
+  }
+
+  .animate-blink {
+    animation: none;
+    opacity: 1;
+  }
+
+  .animate-fade-up {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
