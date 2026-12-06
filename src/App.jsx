@@ -1,3 +1,4 @@
+import AiChatWidget from './components/AiChatWidget';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { profile } from './data/profile';
 import { LivingBackground } from './components/LivingBackground';
@@ -141,6 +142,7 @@ export default function App() {
       />
 
       <Toast visible={toast.visible} message={toast.message} />
+      <AiChatWidget />
     </div>
   );
 }
